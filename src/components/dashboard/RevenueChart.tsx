@@ -10,7 +10,7 @@ export function RevenueChart() {
   // Calculate this month's revenue (all non-draft/cancelled to be optimistic)
   const d = new Date()
   const currentMonthInvoices = invoices.filter(inv => {
-    if (inv.status === 'draft' || inv.status === 'cancelled') return false
+    if (inv.status === 'draft') return false
     const invDate = new Date(inv.issueDate)
     return invDate.getMonth() === d.getMonth() && invDate.getFullYear() === d.getFullYear()
   })

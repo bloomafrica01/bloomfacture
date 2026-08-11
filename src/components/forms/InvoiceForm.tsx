@@ -27,7 +27,7 @@ export function InvoiceForm({ initialData, onSubmit }: { initialData?: any, onSu
   const [clientFormData, setClientFormData] = useState({ name: '', email: '', phone: '', address: '' })
   
   const form = useForm<InvoiceFormValues>({
-    resolver: zodResolver(invoiceSchema),
+    resolver: zodResolver(invoiceSchema) as any,
     defaultValues: initialData || {
       clientId: '',
       issueDate: new Date().toISOString().split('T')[0],
