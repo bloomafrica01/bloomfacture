@@ -15,6 +15,7 @@ import { formatCurrency } from '@/lib/utils'
 import { InvoicePreview } from './InvoicePreview'
 import { Modal, ModalContent, ModalHeader, ModalTitle, ModalFooter, ModalClose } from '@/components/ui/modal'
 import { Client } from '@/types'
+import { SubmitHandler } from 'react-hook-form'
 
 type InvoiceFormValues = z.infer<typeof invoiceSchema>
 
@@ -96,7 +97,7 @@ export function InvoiceForm({ initialData, onSubmit }: { initialData?: any, onSu
             Aperçu plein écran
           </Button>
         </div>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+        <form onSubmit={handleSubmit(onSubmit as SubmitHandler<InvoiceFormValues>)} className="space-y-8">
       {/* Informations générales */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
         <div>

@@ -224,7 +224,7 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      invoice_status: "draft" | "sent" | "paid" | "overdue"
+      invoice_status: "draft" | "pending" | "sent" | "paid" | "overdue"
     }
     CompositeTypes: {
       [_ in never]: never
