@@ -17,7 +17,21 @@ import { Modal, ModalContent, ModalHeader, ModalTitle, ModalFooter, ModalClose }
 import { Client } from '@/types'
 import { SubmitHandler } from 'react-hook-form'
 
-type InvoiceFormValues = z.infer<typeof invoiceSchema>
+export type InvoiceFormValues = {
+  clientId: string;
+  issueDate: string;
+  dueDate: string;
+  taxRate: number;
+  notes?: string | null;
+  items: {
+    id?: string;
+    description: string;
+    quantity: number;
+    unitPrice: number;
+    total: number;
+    sortOrder: number;
+  }[];
+}
 
 export function InvoiceForm({ initialData, onSubmit }: { initialData?: any, onSubmit: (data: InvoiceFormValues) => void }) {
   const { clients, company, addClient } = useApp()
